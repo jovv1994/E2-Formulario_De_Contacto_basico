@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Formulario de Contacto</title>
+</head>
+<body>
+    <div class="contact-form-container">
+        <h2>Formulario de contacto</h2>
+        <form id="contactForm" method="post" novalidate>
+            <label for="uname">Nombre:</label>
+            <input type="text" name="" id="uname" placeholder="Tu nombre">
+            <p id="unameval"></p>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" placeholder="correo@ejemplo.com">
+            <p id="emailval"></p>
+
+            <label for="phone">Teléfono:</label>
+            <input type="tel" name="phone" id="phone" placeholder="+593123456789">
+            <p id="phoneval"></p>
+
+            <label for="message">Mensaje:</label>
+            <textarea name="message" id="message" placeholder="Escribe tu mensaje..."></textarea>
+            <p id="messageval"></p>
+
+            <label for="terms">Acepto términos:</label>
+            <input type="checkbox" name="terms" id="terms" placeholder="Acepto los términos y condiciones">
+            <p id="termsval"></p>
+
+            <button type="submit" onclick="validateForm()">Enviar</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
