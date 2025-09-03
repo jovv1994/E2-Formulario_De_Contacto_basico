@@ -1,21 +1,24 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
 
-
-body {
+html, body {
+    height: 100%;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .contact-form-container {
     max-width: 400px;
-    margin: auto;
     padding: 20px;
     background-color: #f9f9f9;
     border: 1px solid #cccccc;
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
-
-
 
 h2 {
     font-family: Arial, Helvetica, sans-serif;
@@ -27,6 +30,7 @@ h2 {
 
 button {
     width: 150px;
+    height: 42px;
     background-color: #007bff;
     color: #ffffff;
     border-radius: 8px;
@@ -36,9 +40,10 @@ button {
 
 button:hover {
     background-color: #0056b3;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
 }
 
-input {
+input, textarea {
     width: 100%;
     padding: 10px;
     border: 1px solid #cccccc;
@@ -46,32 +51,35 @@ input {
     margin-bottom: 12px;
     font-size: 14px;
     outline: none;
-    box-sizing: border-box;
 }
 
-input:focus {
+input[type="checkbox"] {
+    max-width: fit-content;
+    display: inline;
+}
+
+input:focus, textarea:focus {
     border-color: #1e90ff;
     box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.2);
+    animation-name: border_animation;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
 }
 
-textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #cccccc;
-    border-radius: 6px;
-    margin-bottom: 12px;
-    font-size: 14px;
-    outline: none;
-    box-sizing: border-box;
-}
-
-textarea:focus {
-    border-color: #1e90ff;
-    box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.2);
+@keyframes border_animation {
+    from {border-color: #1e90ff;}
+    to {border-color: #2010ff;}
 }
 
 p {
     color: #d32f2f;
     font-size: 12px;
     margin-top: 4px;
+}
+
+@media only screen and (max-width: 600px) {
+    .contact-form-container {
+        width: 90%;
+        padding: 10px;
+    }
 }
